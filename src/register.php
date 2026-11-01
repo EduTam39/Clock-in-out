@@ -28,7 +28,9 @@ $stmt = sqlsrv_query($conectar,$query,$params);
 if ($stmt == FALSE){
     die(print_r(sqlsrv_errors(), true));
 }else{
-    $_SESSION['mensaje']="Gracias por registrarte, ya puedes inicar sesion";
-    header("Location: login.php");
+    echo "<script>
+        alert('Gracias por registrarte, ya puedes iniciar sesion');
+        window.location.href = 'login.php';
+        </script>";
 }
 ?>
