@@ -38,7 +38,7 @@ if (isset($_SESSION['mensaje'])) {
                     <input type="submit" value="Iniciar sesión">
                 </div>
             </form>
-            <p>¿Nuevo usuario? <a href="registro.html">Regístrate aquí</a></p>
+            <p>¿Nuevo usuario? <a href="registro.php">Regístrate aquí</a></p>
         </div>
     </body>
 </html>
