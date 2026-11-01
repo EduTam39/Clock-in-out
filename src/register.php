@@ -16,7 +16,7 @@ $params = array($numEmpleado,
         $nombre,
         $apePaterno,
         $apeMaterno,
-        $fechaNac
+        $fechaNac,
         $correo,
         $puesto,
         $contra);
