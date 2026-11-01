@@ -14,9 +14,7 @@ $conectioninfo = array(
 	'Driver' => '{ODBC Driver 18 for SQL Server}'
 );
 $conectar = sqlsrv_connect($servername,$conectioninfo);
-if ($conectar !== FALSE){
-	header("Location: login.php");
-}else{
+if ($conectar == FALSE){
 	echo 'CONEXION FALLIDA';
 	die(print_r(sqlsrv_errors(), true));
 }

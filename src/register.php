@@ -1,4 +1,5 @@
 <?php
+session_start();
 include("conex.php");
 
 $numEmpleado = $_POST["numEmpleado"];
@@ -24,7 +25,6 @@ $params = array($numEmpleado,
 $query = "INSERT INTO tbUsuarios (numEmpleado,nombreUsuario,nombre,apellidoPaterno,apellidoMaterno,fechaNac,correo,puesto,contra) VALUES (?,?,?,?,?,?,?,?,?)";
 $stmt = sqlsrv_query($conectar,$query,$params);
 
-session_start();
 if ($stmt == FALSE){
     die(print_r(sqlsrv_errors(), true));
 }else{
