@@ -15,7 +15,7 @@ $conectioninfo = array(
 );
 $conectar = sqlsrv_connect($servername,$conectioninfo);
 if ($conectar !== false){
-	header("Location: login.html")
+	header("Location: login.html");
 }else{
 	echo 'CONEXION FALLIDA';
 	die(print_r(sqlsrv_errors(), true));
