@@ -30,7 +30,8 @@ try{
         window.location.herf = 'login.html';
     </script>";
 }catch(Exception $e){
-    die(print_r($e));
+    echo "$e";
+    die(print_r($sqlsrv_errors(), true));
 }
 
 ?>
