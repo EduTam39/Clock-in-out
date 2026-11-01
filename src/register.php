@@ -25,10 +25,17 @@ $query = "INSERT INTO tbUsuarios VALUES (?,?,?,?,?,?,?,?,?)";
 
 try{
     $stmt = sqlsrv_query($conectar,$query,$params);
+    if ($stmt !==false){
     echo "<script type='text/javascript'>
         alert('Gracias por registrarse, ya puede iniciar sesion');
-        window.location.herf = 'login.html';
     </script>";
+    header("Location: 'login.html'");
+    }else{
+        echo "<script type='text/javascript'>
+        alert('Hubo un error al registrarse');
+    </script>";
+    
+    }
 }catch(Exception $e){
     echo "$e";
     die(print_r($sqlsrv_errors(), true));

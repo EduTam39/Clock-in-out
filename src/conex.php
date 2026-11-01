@@ -14,5 +14,6 @@ $conectioninfo = array(
 	'Driver' => '{ODBC Driver 18 for SQL Server}'
 );
 $conectar = sqlsrv_connect($servername,$conectioninfo);
+header("Location: 'login.html'");
 ?>
 
