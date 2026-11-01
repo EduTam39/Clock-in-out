@@ -34,6 +34,7 @@ if ($stmt == FALSE){
     <script>
     const popover = document.getElementById('mensaje');
     popover.showPopover();
+    window.location.herf = 'login.php'
     </script>";
 }
 ?>
