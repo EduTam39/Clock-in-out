@@ -21,7 +21,9 @@ $params = array($numEmpleado,
         $correo,
         $puesto,
         $contra);
-
+//Esto debe de cambiarse a el procedimeinto almacenado que cifra las cosas
+//Ademas de que se debe de hacer algo para que cuando se ingrese un numero de empleado repetido este te diga eso
+//Por todo lo demas ya esta funcional
 $query = "INSERT INTO tbUsuarios (numEmpleado,nombreUsuario,nombre,apellidoPaterno,apellidoMaterno,fechaNac,correo,puesto,contra) VALUES (?,?,?,?,?,?,?,?,?)";
 $stmt = sqlsrv_query($conectar,$query,$params);
 
@@ -34,9 +36,7 @@ if ($stmt == FALSE){
     <script>
     const popover = document.getElementById('mensaje');
     popover.showPopover();
-    setTimeout(esperar() {
-        window.location.href = 'login.php';
-    }, 3500);
+    window.location.href = 'login.php'
     </script>";
 }
 ?>
