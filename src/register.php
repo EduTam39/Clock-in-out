@@ -34,6 +34,7 @@ if ($stmt == FALSE){
     <script>
     const popover = document.getElementById('mensaje');
     popover.showPopover();
+    Thread.sleep(3500);
     window.location.href = 'login.php'
     </script>";
 }
