@@ -28,9 +28,12 @@ $stmt = sqlsrv_query($conectar,$query,$params);
 if ($stmt == FALSE){
     die(print_r(sqlsrv_errors(), true));
 }else{
-    echo "<script>
-        alert('Gracias por registrarte, ya puedes iniciar sesion');
-        window.location.href = 'login.php';
-        </script>";
+    echo "<div id='mensaje' popover>
+            <p>Gracias por registrarte, ya puedes inicar sesion</p>
+          </div>
+    <script>
+    const popover = document.getElementById('mensaje');
+    popover.showPopover();
+    </script>";
 }
 ?>
