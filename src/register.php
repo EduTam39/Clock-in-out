@@ -24,8 +24,8 @@ $params = array($numEmpleado,
 $query = "INSERT INTO tbUsuarios VALUES (?,?,?,?,?,?,?,?,?)";
 
 try{
-stmt=sqlsrvr_query($conectar,$query,$params);
-echo"<script type='text/javascript'>
+    $stmt = sqlsrv_query($conectar,$query,$params);
+    echo "<script type='text/javascript'>
         alert('Gracias por registrarse, ya puede iniciar sesion');
         window.location.herf = 'login.html';
     </script>";
