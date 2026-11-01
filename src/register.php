@@ -21,24 +21,16 @@ $params = array($numEmpleado,
         $fechaNac,
         $contra);
 
-$query = "INSERT INTO tbUsuarios VALUES (?,?,?,?,?,?,?,?,?)";
+$query = "INSERT INTO tbUsuarios (numEmpleado,nombreUsuario,nombre,apellidoPaterno,apellidoMaterno,fechaNac,correo,puesto,contra) VALUES (?,?,?,?,?,?,?,?,?)";
+$stmt = sqlsrv_query($conectar,$query,$params);
 
-try{
-    $stmt = sqlsrv_query($conectar,$query,$params);
-    if ($stmt !==false){
-    echo "<script type='text/javascript'>
-        alert('Gracias por registrarse, ya puede iniciar sesion');
-    </script>";
-    header("Location: 'login.html'");
-    }else{
-        echo "<script type='text/javascript'>
-        alert('Hubo un error al registrarse');
-    </script>";
-    
-    }
-}catch(Exception $e){
-    echo "$e";
-    die(print_r($sqlsrv_errors(), true));
+sesion_start();
+if ($stmt !==false){
+    $_SESSION['mensaje']="Gracias por registrarte, ya puedes inicar sesion";
+    header("Location: login.php");
+}else{
+    $_SESSION['mensaje']="Ocurrio un error al registrarte, porfavor consultelo con alguien o intente de nuevo";
+    header("Location: registro.php");
 }
 
 ?>
