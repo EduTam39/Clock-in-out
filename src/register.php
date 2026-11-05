@@ -29,8 +29,8 @@ try{
         alert('Gracias por registrarse, ya puede iniciar sesion');
         window.location.herf = 'login.html';
     </script>";
-}catch{
-    die(print_r(error_log));
+} catch (Exception $e) {
+    die(print_r($e->getMessage(), true));
 }
 
 ?>
