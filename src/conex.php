@@ -3,7 +3,7 @@
 //SOLO DIOS SABE COMO ES QUE FUNCIONO
 //UTILIZENLO PARA REALIZAR LAS CONEXIONES EN LOS ARCHIVOS CORRESPONDIENTES
 
-$config = require 'C:/Clock-in-out/config.php';
+$config = require 'C:xampp/htdocs/Clock_in_out_src/config.php';
 
 $servername = $config['host'];
 $conectioninfo = array(

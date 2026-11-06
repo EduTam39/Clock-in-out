@@ -14,7 +14,7 @@
                 <h1>Iniciar sesión</h1><br>
             </div>
             <div class="auth-form">
-                <form action="auth.php" method="post">
+                <form action="try_login.php" method="post">
                     <div class="form-group">
                         <div class="form-group mango">
                             <label for="username">Usuario:</label>
