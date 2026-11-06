@@ -11,7 +11,7 @@ function mensaje($mensaje,$error){
         const popover = document.getElementById('mensaje');
         popover.showPopover();
         </script>";
-        sleep(3);
+        sleep(6);
         echo "<script>window.location.href = 'registro.html'</script>";
     }else{
         echo "<div id='mensaje' popover>
@@ -21,7 +21,7 @@ function mensaje($mensaje,$error){
         const popover = document.getElementById('mensaje');
         popover.showPopover();
         </script>";
-        sleep(3);
+        sleep(6);
         echo "<script>window.location.href = 'login.html'</script>";
     }
     
