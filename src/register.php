@@ -12,7 +12,7 @@ function mensaje($mensaje,$error){
         popover.showPopover();
         </script>";
         sleep(3);
-        echo "window.location.href = 'registro.html'";
+        echo "<script>window.location.href = 'registro.html'</script>";
     }else{
         echo "<div id='mensaje' popover>
             <p>$mensaje</p>
@@ -22,7 +22,7 @@ function mensaje($mensaje,$error){
         popover.showPopover();
         </script>";
         sleep(3);
-        echo "window.location.href = 'login.html'";
+        echo "<script>window.location.href = 'login.html'</script>";
     }
     
 }
