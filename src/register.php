@@ -10,9 +10,10 @@ function mensaje($mensaje,$error){
         <script>
         const popover = document.getElementById('mensaje');
         popover.showPopover();
-        </script>";
-        sleep(6);
-        echo "<script>window.location.href = 'registro.html'</script>";
+        setTimeout(function() {
+                window.location.href = 'registro.html';
+            }, 6000)
+            </script>";
     }else{
         echo "<div id='mensaje' popover>
             <p>$mensaje</p>
@@ -20,9 +21,10 @@ function mensaje($mensaje,$error){
         <script>
         const popover = document.getElementById('mensaje');
         popover.showPopover();
-        </script>";
-        sleep(6);
-        echo "<script>window.location.href = 'login.html'</script>";
+        setTimeout(function() {
+                window.location.href = 'login.html';
+            }, 6000)
+            </script>";
     }
     
 }
