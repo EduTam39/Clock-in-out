@@ -15,10 +15,11 @@
             session_start();
             $_SESSION['valid_user'] = true;
             $_SESSION['logged_user'] = $username;
-            header("Location: auth.php");
+            header("Location: menu.php");
         } else {
+            session_start();
             $_SESSION['error'] = "Usuario o contraseña incorrectos, por favor intente nuevamente.";
-            header("Location: auth.php");
+            header("Location: login.php");
         }
     } else {
         http_response_code(500);
