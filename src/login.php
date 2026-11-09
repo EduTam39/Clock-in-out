@@ -40,7 +40,8 @@
                         </div>
                         <?php if (!empty($error)) { ?>
                             <div class="error-message">
-                                <p><?php echo $error; } ?></p>
+                                <p><?php echo $error; } ?>
+                                </p>
                             </div>
                         <input type="submit" value="Iniciar sesión">
                     </div>

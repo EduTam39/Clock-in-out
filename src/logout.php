@@ -4,5 +4,7 @@
         unset($_SESSION['valid_user']);
         unset($_SESSION['logged_user']);
         header("Location: login.php");
+        session_destroy();
+        exit();
     }
 ?>
