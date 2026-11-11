@@ -1,5 +1,4 @@
 <?php
-session_start();
 include("conex.php");
 
 function mensaje($mensaje,$error){
@@ -49,7 +48,7 @@ $params = array($numEmpleado,
         $puesto,
         $contra);
 
-$query = "{CALL dbo.sp_RegistrarUsuario(?,?,?,?,?,?,?,?,?)}";
+$query = "{CALL sp_RegistrarUsuario(?,?,?,?,?,?,?,?,?)}";
 $stmt = sqlsrv_query($conectar,$query,$params);
 
 
@@ -67,8 +66,8 @@ if ($stmt == FALSE){
     if($esDuplicado){
         mensaje("Ese numero de empleado ya existe. Por favor comunicate con el encargado.",TRUE);
     }else{
-        error_log("register.php: " . print_r($errores, true));
-        mensaje("Hubo un error al registrarte, intentalo de nuevo más tarde",TRUE);
+	print_r($error);
+// 	mensaje("Hubo un error al registrarte, intentalo de nuevo más tarde",TRUE);
     }
 
 
