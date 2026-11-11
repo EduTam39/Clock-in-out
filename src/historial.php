@@ -1,11 +1,12 @@
 <?php
     session_start();
-    //if (!isset($_SESSION['valid_user']) || $_SESSION['valid_user'] !== true) {
-    //    echo "<script type='text/javascript'> alert('Acceso denegado, inicie sesión por favor')</script>";
-    //    echo "<script type='text/javascript'>
-    //        setTimeout(\"location.href='login.php';\", 1);</script>";
-    //    exit();
-    //}
+    // si no jala comentar esto
+    if (!isset($_SESSION['valid_user']) || $_SESSION['valid_user'] !== true) {
+        echo "<script type='text/javascript'> alert('Acceso denegado, inicie sesión por favor')</script>";
+        echo "<script type='text/javascript'>
+            setTimeout(\"location.href='login.php';\", 1);</script>";
+        exit();
+    }
     $username = isset($_SESSION['logged_user']) ? $_SESSION['logged_user'] : '';
     $numEmpleado = isset($_SESSION['numEmpleado']) ? $_SESSION['numEmpleado'] : '';
 ?>
@@ -17,9 +18,10 @@
 <!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
 <html>
     <head>
+        <title>Historial de Entradas y Salidas</title>
+        <link rel="icon" type="image/png" href="registoads_logo.png">
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Historial de Entradas y Salidas</title>
         <meta content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="../css/customcito.css">
@@ -66,35 +68,36 @@
                     </thead>
                     <tbody>
                         <?php
-                        // Se comenta temporalmente para añadir valores de prueba y probar el formato
-                            //include("conex.php");
-                            //$query = "{CALL dbo.sp_HorarioEmpleado(?)}";
-                            //$params = array($numEmpleado);
-                            //$stmt = sqlsrv_query($conectar, $query, $params);
+                        // comentado temporalmente para añadir valores de prueba y probar el formato
+                            include("conex.php");
+                            $query = "{CALL dbo.sp_HorarioEmpleado(?)}";
+                            $params = array($numEmpleado);
+                            $stmt = sqlsrv_query($conectar, $query, $params);
 
-                            //if ($stmt) {
-                                //while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
-                                    //echo "<tr>";
-                                    //echo "<td>" . htmlspecialchars($row['horaEntrada']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "</td>";
-                                    //echo "<td>" . htmlspecialchars($row['horaSalida']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "</td>";
-                                    //echo "</tr>";
-                                //}
-                            //} else {
-                                //echo "<tr><td colspan='3'>Error al obtener el historial.</td></tr>";
-                            //}
+                            if ($stmt) {
+                                while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+                                    echo "<tr>";
+                                    echo "<td>" . htmlspecialchars($row['horaEntrada']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "</td>";
+                                    echo "<td>" . htmlspecialchars($row['horaSalida']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "</td>";
+                                    echo "</tr>";
+                                }
+                            } else {
+                                echo "<tr><td colspan='3'>Error al obtener el historial.</td></tr>";
+                            }
                         ?>
-                        <tr>
-                            <td class="col-6 fs-6">2026-11-09 00:22:28</td>
-                            <td class="col-6 fs-6">NULL</td>
-                        </tr>
-                        <tr>
-                            <td class="col-6 fs-6">2026-11-08 23:33:10</td>
-                            <td class="col-6 fs-6">2026-11-08 23:38:22</td>
-                        </tr>
-                        <tr>
-                            <td class="col-6 fs-6">2026-11-08 23:32:25</td>
-                            <td class="col-6 fs-6">2026-11-08 23:32:57</td>
-                        </tr>
+                        <!-- Valores de prueba para probar el formato -->
+                        <!-- <tr> -->
+                        <!--    <td class="col-6 fs-6">2026-11-09 00:22:28</td> -->
+                        <!--    <td class="col-6 fs-6">NULL</td> -->
+                        <!-- </tr> -->
+                        <!-- <tr> --->
+                        <!--    <td class="col-6 fs-6">2026-11-08 23:33:10</td> -->
+                        <!--    <td class="col-6 fs-6">2026-11-08 23:38:22</td> -->
+                        <!-- </tr> -->
+                        <!-- <tr> -->
+                        <!--    <td class="col-6 fs-6">2026-11-08 23:32:25</td> -->
+                        <!--    <td class="col-6 fs-6">2026-11-08 23:32:57</td> -->
+                        <!-- </tr> -->
                     </tbody>
                 </table><br>
                 </div>
@@ -104,7 +107,7 @@
                         </button><br><br>
                 </div>
             </div>
-        
+        </main>
         <script src="../js/bootstrap.bundle.min.js" async defer></script>
     </body>
 </html>
