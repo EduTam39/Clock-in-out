@@ -1,3 +1,12 @@
+<?php
+    session_start();
+    if (isset($_SESSION['valid_user']) && $_SESSION['valid_user'] === true) {
+        header("Location: menu.php");
+        exit();
+    }
+    $error = isset($_SESSION['error']) ? $_SESSION['error'] : '';
+?>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -14,7 +23,7 @@
                 <h1>Iniciar sesión</h1><br>
             </div>
             <div class="auth-form">
-                <form action="auth.php" method="post">
+                <form action="try_login.php" method="post">
                     <div class="form-group">
                         <div class="form-group mango">
                             <label for="username">Usuario:</label>
@@ -29,6 +38,11 @@
                                 <input type="password" id="password" name="passwd" placeholder="Contraseña" required><br><br>
                             </div>
                         </div>
+                        <?php if (!empty($error)) { ?>
+                            <div class="error-message">
+                                <p><?php echo $error; } ?>
+                                </p>
+                            </div>
                         <input type="submit" value="Iniciar sesión">
                     </div>
                 </form>
@@ -47,3 +61,6 @@
     </body>
 </html>
 
+<?php
+    unset($_SESSION['error']);
+?>
