@@ -22,11 +22,11 @@ function mensaje($mensaje,$error){
         const popover = document.getElementById('mensaje');
         popover.showPopover();
         setTimeout(function() {
-                window.location.href = 'login.html';
+                window.location.href = 'login.php';
             }, 3000)
             </script>";
     }
-    
+
 }
 
 $numEmpleado = $_POST["numEmpleado"];
@@ -49,10 +49,7 @@ $params = array($numEmpleado,
         $puesto,
         $contra);
 
-//Esto debe de cambiarse a el procedimeinto almacenado que cifra las cosas
-//Ademas de que se debe de hacer algo para que cuando se ingrese un numero de empleado repetido este te diga eso
-//Por todo lo demas ya esta funcional
-$query = "INSERT INTO tbUsuarios (numEmpleado,nombreUsuario,nombre,apellidoPaterno,apellidoMaterno,fechaNac,correo,puesto,contra) VALUES (?,?,?,?,?,?,?,?,?)";
+$query = "{CALL dbo.sp_RegistrarUsuario(?,?,?,?,?,?,?,?,?)}";
 $stmt = sqlsrv_query($conectar,$query,$params);
 
 
@@ -70,8 +67,8 @@ if ($stmt == FALSE){
     if($esDuplicado){
         mensaje("Ese numero de empleado ya existe. Por favor comunicate con el encargado.",TRUE);
     }else{
+        error_log("register.php: " . print_r($errores, true));
         mensaje("Hubo un error al registrarte, intentalo de nuevo más tarde",TRUE);
-        die(print_r(sqlsrv_errors(), true));
     }
 
 
