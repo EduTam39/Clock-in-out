@@ -17,6 +17,8 @@
         if ($row){
             $_SESSION['valid_user'] = true;
             $_SESSION['logged_user'] = $username;
+            $_SESSION['puesto'] = $row['puesto'];
+            $_SESSION['numEmpleado'] = $row['numEmpleado'];
             header("Location: menu.php");
 	    exit();
         } else {
