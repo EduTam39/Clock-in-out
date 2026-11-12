@@ -90,7 +90,7 @@
                                     echo "<td>";
                                     echo "<form method='post' action='actualizar_jornada.php'>";
                                     echo "<input type='hidden' name='id' value='" . htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8') . "'>";
-                                    echo "<button type='submit' class='btn btn-secondary btn-sm w-100'>Actualizar</button>"; 
+                                    echo "<button class='btn btn-secondary btn-sm w-100 btn-actualizar' type='submit'>Actualizar</button>"; 
                                     echo "</td>";
                                     echo "</form>";
                                     echo "</tr>";
@@ -102,31 +102,11 @@
                     </tbody>
                 </table><br>
                 <script>
-                const forms = document.querySelectorAll('form');
-                forms.forEach(form => {
-                    form.addEventListener('submit', function(event) {
-                        event.preventDefault();
-                        const formData = new FormData(form);
-                        const id = formData.get('id');
-                        const horaEntrada = form.querySelector('input[name="hora_entrada"]').value;
-                        const horaSalida = form.querySelector('input[name="hora_salida"]').value;
-
-                        fetch('actualizar_jornada.php', {
-                            method: 'POST',
-                            body: new URLSearchParams({
-                                id: id,
-                                hora_entrada: horaEntrada,
-                                hora_salida: horaSalida
-                            })
-                        })
-                        .then(response => response.text())
-                        .then(data => {
-                            alert(data);
-                        })
-                        .catch(error => {
-                            console.error('Error:', error);
-                            alert('Ocurrió un error al actualizar la jornada.');
-                        });
+                const actualizar = document.querySelectorAll('btn-actualizar');
+                actualizar.forEach(button => {
+                    button.addEventListener('click', function(event) {
+                        alert('Registro actualizado correctamente');
+                        location.reload();
                     });
                 });
                 </script>
