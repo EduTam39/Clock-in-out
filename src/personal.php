@@ -106,7 +106,7 @@
                 actualizar.forEach(button => {
                     button.addEventListener('click', function(event) {
                         alert('Registro actualizado correctamente');
-                        location.reload();
+                        location.reload(true);
                     });
                 });
                 </script>
