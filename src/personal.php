@@ -63,18 +63,17 @@
                 <table class="table table-bordered mb-0">
                     <thead class="table-secondary">
                         <tr>
-                            <th>N. empleado</th>
-                            <th>Nombre</th>
-                            <th>Hora de Entrada</th>
-                            <th>Hora de Salida</th>
+                            <th class="col-3">N. empleado</th>
+                            <th class="col-3">Nombre</th>
+                            <th class="col-3">Hora de Entrada</th>
+                            <th class="col-3">Hora de Salida</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php
                             include("conex.php");
                             $query = "{CALL dbo.sp_JornadasEmpleados}";
-                            $params = array();
-                            $stmt = sqlsrv_query($conectar, $query, $params);
+                            $stmt = sqlsrv_query($conectar, $query);
 
                             if ($stmt) {
                                 while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
