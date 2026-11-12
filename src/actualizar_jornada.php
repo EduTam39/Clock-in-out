@@ -24,7 +24,7 @@
     $stmt = sqlsrv_query($conectar, $query, $params);
 
     if($stmt === false) {
-        die(print_r(sqlsrv_errors(), true));
+        die();
     } else {
         echo "<script type='text/javascript'> alert('Registro actualizado correctamente')</script>";
         echo "<script type='text/javascript'>

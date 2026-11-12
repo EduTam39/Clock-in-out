@@ -59,8 +59,8 @@
             <div class="rounded-3 overflow-hidden border">
                 <h2>Administración de registros del personal.</h2>
                 <p>Usuario: <?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?></p>
-                <div class="container-fluid px-4 container text-center">
-                <table class="table table-bordered mb-0">
+                <div class="table-responsive">
+                <table class="table table-bordered mb-0 align-middle">
                     <thead class="table-secondary">
                         <tr>
                             <th class="col-1">ID</th>
@@ -80,16 +80,18 @@
                             if ($stmt) {
                                 while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
                                     echo "<tr>";
-                                    echo "<form method='post' action='actualizar_jornada.php'>";
-                                    echo "<input type='hidden' name='id' value='" . htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8') . "'>";
                                     echo "<td>" . htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8') . "</td>";
                                     echo "<td>" . htmlspecialchars($row['empleado'], ENT_QUOTES, 'UTF-8') . "</td>";
                                     echo "<td>" . htmlspecialchars($row['nombre'], ENT_QUOTES, 'UTF-8') . "</td>";
-                                    echo "<td><input type='datetime-local' name='hora_entrada' value='" 
+                                    echo "<td><input class='form-control' 'form-control-sm width-100' type='datetime-local' name='hora_entrada' value='" 
                                         . htmlspecialchars($row['horaEntrada']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "'></td>";
-                                    echo "<td><input type='datetime-local' name='hora_salida' value='" 
+                                    echo "<td><input class='form-control' 'form-control-sm width-100' type='datetime-local' name='hora_salida' value='" 
                                         . htmlspecialchars($row['horaSalida']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "'></td>";
-                                    echo "<td><button type='submit' class='btn btn-secondary'>Actualizar</button></td>";
+                                    echo "<td>";
+                                    echo "<form method='post' action='actualizar_jornada.php'>";
+                                    echo "<input type='hidden' name='id' value='" . htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8') . "'>";
+                                    echo "<button type='submit' class='btn btn-secondary btn-sm w-100'>Actualizar</button>"; 
+                                    echo "</td>";
                                     echo "</form>";
                                     echo "</tr>";
                                 }
@@ -99,6 +101,35 @@
                         ?>
                     </tbody>
                 </table><br>
+                <script>
+                const forms = document.querySelectorAll('form');
+                forms.forEach(form => {
+                    form.addEventListener('submit', function(event) {
+                        event.preventDefault();
+                        const formData = new FormData(form);
+                        const id = formData.get('id');
+                        const horaEntrada = form.querySelector('input[name="hora_entrada"]').value;
+                        const horaSalida = form.querySelector('input[name="hora_salida"]').value;
+
+                        fetch('actualizar_jornada.php', {
+                            method: 'POST',
+                            body: new URLSearchParams({
+                                id: id,
+                                hora_entrada: horaEntrada,
+                                hora_salida: horaSalida
+                            })
+                        })
+                        .then(response => response.text())
+                        .then(data => {
+                            alert(data);
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('Ocurrió un error al actualizar la jornada.');
+                        });
+                    });
+                });
+                </script>
                 </div>
                 <div class="text-center">
                         <button class="btn btn-primary" href="menu.php" onclick="window.location.href='menu.php'">
