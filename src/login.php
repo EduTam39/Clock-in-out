@@ -29,31 +29,32 @@
                         <h1>Iniciar sesión</h1><br>
                     </div>
                     <div class="card-body">
-                    <form action="try_login.php" method="post">
-                        <div class="form-group">
-                            <div class="row g-3">
-                                <div class="col-md-12">
-                                    <label class="form-label" for="username">Usuario:</label>
-                                    <input type="text" class="form-control" id="username" name="user" placeholder="Usuario" required>
-                                </div>
-                                <div class="col-md-12">
-                                    <label class="form-label" for="password">Contraseña:</label>
-                                    <input type="password" class="form-control" id="password" name="passwd" placeholder="Contraseña" required>
-                                    <div class="d-flex justify-content-end mt-2">
-                                        <button class="btn btn-secondary btn-sm" type="button" id="togglePassword">Mostrar</button>
+                        <form action="try_login.php" method="post">
+                            <div class="form-group">
+                                <div class="row g-3">
+                                    <div class="col-md-12">
+                                        <label class="form-label" for="username">Usuario:</label>
+                                        <input type="text" class="form-control" id="username" name="user" placeholder="Usuario" required>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-label" for="password">Contraseña:</label>
+                                        <input type="password" class="form-control" id="password" name="passwd" placeholder="Contraseña" required>
+                                        <div class="d-flex justify-content-end mt-2">
+                                            <button class="btn btn-secondary btn-sm" type="button" id="togglePassword">Mostrar</button>
+                                        </div>
+                                    </div>
+                                    <?php if (!empty($error)) { 
+                                        echo "<div class=\"error-message\">";
+                                            echo "<p>" . $error . "</p>";
+                                        echo "</div>";
+                                    } ?>
+                                    <div class="col-md-12 text-center mt-3">
+                                        <input class="btn btn-primary" type="submit" value="Iniciar sesión">
                                     </div>
                                 </div>
-                                <?php if (!empty($error)) { 
-                                    echo "<div class=\"error-message\">";
-                                        echo "<p>" . $error . "</p>";
-                                    echo "</div>";
-                                } ?>
-                                <div class="col-md-12 text-center mt-3">
-                                    <input class="btn btn-primary" type="submit" value="Iniciar sesión">
-                                </div>
                             </div>
-                        </div>
-                    </form>
+                        </form>
+                    </div>
                     <div class="text-center mt-3">
                         <p>¿Nuevo usuario? <a href="registro.html">Regístrate aquí</a></p>
                     </div>

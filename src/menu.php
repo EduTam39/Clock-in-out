@@ -61,6 +61,11 @@
                             <button class="btn btn-secundary btn-personalizado rounded-1" type="button" href="historial.php" onclick="window.location.href='historial.php'">
                                 Historial de entradas y salidas
                             </button>
+                            <?php if ($rol === 'RH') : ?>
+                                <button class="btn btn-secundary btn-personalizado rounded-1" type="button" href="usuarios.php" onclick="window.location.href='usuarios.php'">
+                                    Gestión de usuarios
+                                </button>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
