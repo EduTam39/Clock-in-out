@@ -63,10 +63,12 @@
                 <table class="table table-bordered mb-0">
                     <thead class="table-secondary">
                         <tr>
-                            <th class="col-3">N. empleado</th>
-                            <th class="col-3">Nombre</th>
+                            <th class="col-1">ID</th>
+                            <th class="col-2">N. empleado</th>
+                            <th class="col-2">Nombre</th>
                             <th class="col-3">Hora de Entrada</th>
                             <th class="col-3">Hora de Salida</th>
+                            <th class="col-1">Acción</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -78,14 +80,21 @@
                             if ($stmt) {
                                 while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
                                     echo "<tr>";
+                                    echo "<form method='post' action='actualizar_jornada.php'>";
+                                    echo "<input type='hidden' name='id' value='" . htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8') . "'>";
+                                    echo "<td>" . htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8') . "</td>";
                                     echo "<td>" . htmlspecialchars($row['empleado'], ENT_QUOTES, 'UTF-8') . "</td>";
                                     echo "<td>" . htmlspecialchars($row['nombre'], ENT_QUOTES, 'UTF-8') . "</td>";
-                                    echo "<td>" . htmlspecialchars($row['horaEntrada']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "</td>";
-                                    echo "<td>" . htmlspecialchars($row['horaSalida']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "</td>";
+                                    echo "<td><input type='datetime-local' name='hora_entrada' value='" 
+                                        . htmlspecialchars($row['horaEntrada']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "'></td>";
+                                    echo "<td><input type='datetime-local' name='hora_salida' value='" 
+                                        . htmlspecialchars($row['horaSalida']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "'></td>";
+                                    echo "<td><button type='submit' class='btn btn-secondary'>Actualizar</button></td>";
+                                    echo "</form>";
                                     echo "</tr>";
                                 }
                             } else {
-                                echo "<tr><td colspan='3'>Error al obtener el historial.</td></tr>";
+                                echo "<tr><td colspan='6'>Error al obtener el historial.</td></tr>";
                             }
                         ?>
                     </tbody>
