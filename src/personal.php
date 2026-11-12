@@ -63,7 +63,7 @@
                 <table class="table table-bordered mb-0">
                     <thead class="table-secondary">
                         <tr>
-                            <th>N. empleado</tr>
+                            <th>N. empleado</th>
                             <th>Nombre</th>
                             <th>Hora de Entrada</th>
                             <th>Hora de Salida</th>
