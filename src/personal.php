@@ -72,7 +72,7 @@
                     <tbody>
                         <?php
                             include("conex.php");
-                            $query = "{CALL dbo.sp_JornadaEmpleados}";
+                            $query = "{CALL dbo.sp_JornadasEmpleados}";
                             $params = array();
                             $stmt = sqlsrv_query($conectar, $query, $params);
 
