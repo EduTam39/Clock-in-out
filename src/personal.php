@@ -79,20 +79,23 @@
 
                             if ($stmt) {
                                 while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+                                    $formId = 'update-' . $row['id'];
                                     echo "<tr>";
                                     echo "<td>" . htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8') . "</td>";
                                     echo "<td>" . htmlspecialchars($row['empleado'], ENT_QUOTES, 'UTF-8') . "</td>";
                                     echo "<td>" . htmlspecialchars($row['nombre'], ENT_QUOTES, 'UTF-8') . "</td>";
-                                    echo "<td><input class='form-control' 'form-control-sm width-100' type='datetime-local' name='hora_entrada' value='" 
-                                        . htmlspecialchars($row['horaEntrada']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "'></td>";
-                                    echo "<td><input class='form-control' 'form-control-sm width-100' type='datetime-local' name='hora_salida' value='" 
-                                        . htmlspecialchars($row['horaSalida']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "'></td>";
+                                    echo "<td><input class='form-control form-control-sm width-100' type='datetime-local' step='1' form='" 
+                                        . htmlspecialchars($formId, ENT_QUOTES, 'UTF-8') . "' name='hora_entrada' value='" 
+                                        . htmlspecialchars($row['horaEntrada']->format('Y-m-d\TH:i:s'), ENT_QUOTES, 'UTF-8') . "'></td>";
+                                    echo "<td><input class='form-control form-control-sm width-100' type='datetime-local' step='1' form='" 
+                                        . htmlspecialchars($formId, ENT_QUOTES, 'UTF-8') . "' name='hora_salida' value='" 
+                                        . htmlspecialchars($row['horaSalida']->format('Y-m-d\TH:i:s'), ENT_QUOTES, 'UTF-8') . "'></td>";
                                     echo "<td>";
-                                    echo "<form method='post' action='actualizar_jornada.php'>";
+                                    echo "<form id='" . htmlspecialchars($formId, ENT_QUOTES, 'UTF-8') . "' method='post' action='actualizar_jornada.php'>";
                                     echo "<input type='hidden' name='id' value='" . htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8') . "'>";
                                     echo "<button class='btn btn-secondary btn-sm w-100 btn-actualizar' type='submit'>Actualizar</button>"; 
-                                    echo "</td>";
                                     echo "</form>";
+                                    echo "</td>";
                                     echo "</tr>";
                                 }
                             } else {
