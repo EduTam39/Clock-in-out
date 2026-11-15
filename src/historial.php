@@ -70,7 +70,7 @@
                         <?php
                         // comentado temporalmente para añadir valores de prueba y probar el formato
                             include("conex.php");
-                            $query = "{CALL dbo.sp_HorarioEmpleado(?)}";
+                            $query = "{CALL sp_HorarioEmpleado(?)}";
                             $params = array($numEmpleado);
                             $stmt = sqlsrv_query($conectar, $query, $params);
 
@@ -78,7 +78,12 @@
                                 while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
                                     echo "<tr>";
                                     echo "<td>" . htmlspecialchars($row['horaEntrada']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "</td>";
-                                    echo "<td>" . htmlspecialchars($row['horaSalida']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') . "</td>";
+                                    echo "<td>";  
+if ($row['horaSalida'] !== NULL){
+echo htmlspecialchars($row['horaSalida']->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8');
+}else{echo "No se ha registrado salida";
+}
+echo "</td>";
                                     echo "</tr>";
                                 }
                             } else {
