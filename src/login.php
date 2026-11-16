@@ -38,14 +38,14 @@
                                     </div>
                                     <div class="col-md-12">
                                         <label class="form-label" for="password">Contraseña:</label>
-                                        <input type="password" class="form-control" id="password" name="passwd" placeholder="Contraseña" required>
+                                        <input type="password" class="form-control" id="password" name="passwd" placeholder="Contraseña" autocomplete="current-password" required>
                                         <div class="d-flex justify-content-end mt-2">
                                             <button class="btn btn-secondary btn-sm" type="button" id="togglePassword">Mostrar</button>
                                         </div>
                                     </div>
                                     <?php if (!empty($error)) { 
                                         echo "<div class=\"error-message\">";
-                                            echo "<p>" . $error . "</p>";
+                                            echo "<p>" . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . "</p>";
                                         echo "</div>";
                                     } ?>
                                     <div class="col-md-12 text-center mt-3">

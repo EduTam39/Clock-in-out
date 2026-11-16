@@ -1,6 +1,13 @@
-<<<<<<< HEAD
+# Credenciales y configuración de cada laptop / servidor
 config.php
-respaldo_log.txt
-=======
 src/config.php
->>>>>>> b4ab197b4e9c721e612fa47f108e3d6e7ca8d6d9
+.env
+.env.*
+!.env.example
+
+# Registros y respaldos con datos reales
+respaldo_log.txt
+*.bak
+
+# Archivos temporales
+*.log

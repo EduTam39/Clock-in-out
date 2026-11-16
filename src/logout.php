@@ -1,10 +1,11 @@
 <?php
-    session_start();
-    if (isset($_SESSION['valid_user']) && $_SESSION['valid_user'] === true) {
-        unset($_SESSION['valid_user']);
-        unset($_SESSION['logged_user']);
-        header("Location: login.php");
-        session_destroy();
-        exit();
-    }
-?>
+session_start();
+$_SESSION = [];
+if (ini_get('session.use_cookies')) {
+    $opciones = session_get_cookie_params();
+    setcookie(session_name(), '', time() - 42000,
+        $opciones['path'], $opciones['domain'], $opciones['secure'], $opciones['httponly']);
+}
+session_destroy();
+header('Location: login.php');
+exit();
