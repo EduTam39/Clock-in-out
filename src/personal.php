@@ -87,6 +87,15 @@
                                     echo "<td><input class='form-control form-control-sm width-100' type='datetime-local' step='1' form='" 
                                         . htmlspecialchars($formId, ENT_QUOTES, 'UTF-8') . "' name='hora_entrada' value='" 
                                         . htmlspecialchars($row['horaEntrada']->format('Y-m-d\TH:i:s'), ENT_QUOTES, 'UTF-8') . "'></td>";
+                                    if ($row['horaSalida'] !== NULL) {
+                                        echo "<td><input class='form-control form-control-sm width-100' type='datetime-local' step='1' form='" 
+                                            . htmlspecialchars($formId, ENT_QUOTES, 'UTF-8') . "' name='hora_salida' value='" 
+                                            . htmlspecialchars($row['horaSalida']->format('Y-m-d\TH:i:s'), ENT_QUOTES, 'UTF-8') . "'></td>";
+                                    } else {
+                                        echo "<td><input class='form-control form-control-sm width-100' type='datetime-local' step='1' form='" 
+                                            . htmlspecialchars($formId, ENT_QUOTES, 'UTF-8') . "' name='hora_salida'>"
+                                            . "<h6>No se ha registrado salida</h6>" . "</td>";
+                                    }
                                     echo "<td><input class='form-control form-control-sm width-100' type='datetime-local' step='1' form='" 
                                         . htmlspecialchars($formId, ENT_QUOTES, 'UTF-8') . "' name='hora_salida' value='" 
                                         . htmlspecialchars($row['horaSalida']->format('Y-m-d\TH:i:s'), ENT_QUOTES, 'UTF-8') . "'></td>";
