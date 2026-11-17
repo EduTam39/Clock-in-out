@@ -96,9 +96,6 @@
                                             . htmlspecialchars($formId, ENT_QUOTES, 'UTF-8') . "' name='hora_salida'>"
                                             . "<h6>No se ha registrado salida</h6>" . "</td>";
                                     }
-                                    echo "<td><input class='form-control form-control-sm width-100' type='datetime-local' step='1' form='" 
-                                        . htmlspecialchars($formId, ENT_QUOTES, 'UTF-8') . "' name='hora_salida' value='" 
-                                        . htmlspecialchars($row['horaSalida']->format('Y-m-d\TH:i:s'), ENT_QUOTES, 'UTF-8') . "'></td>";
                                     echo "<td>";
                                     echo "<form id='" . htmlspecialchars($formId, ENT_QUOTES, 'UTF-8') . "' method='post' action='actualizar_jornada.php'>";
                                     echo "<input type='hidden' name='id' value='" . htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8') . "'>";
