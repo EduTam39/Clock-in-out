@@ -9,11 +9,8 @@ function mensaje(string $texto, bool $error): void
     }
 
     $destino = $error ? 'registro.html' : 'login.php';
-    echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Registro</title></head><body>';
-    echo '<p>' . htmlspecialchars($texto, ENT_QUOTES, 'UTF-8') . '</p>';
-    echo '<p><a href="' . $destino . '">Continuar</a></p>';
+    echo '<script>alert("' . $texto . '");</script>'
     echo '<script>setTimeout(function(){ location.href=' . json_encode($destino) . '; },3000);</script>';
-    echo '</body></html>';
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
