@@ -26,6 +26,7 @@
         <meta content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="../css/customcito.css">
+        <link rel="stylesheet" href="../css/rds-header.css">
         <script src="../js/bootstrap.bundle.min.js"></script>
 
         <style>
@@ -53,9 +54,7 @@
     </head>
     <body>
         <main class="main-content">
-            <header class="header text-center mb-3 --bs-primary" style="background-color: #135800;">
-                <img src="registoads_logo.png" alt="registoad" width="100" height="93" align="center" background>
-            </header>
+            <header class="rds-topbar"><div class="rds-topbar-inner"><a class="rds-brand" href="menu.php" aria-label="RegistoaDS"><span class="rds-brand-mark"><img src="registoads_logo.png" width="47" height="45" alt=""></span><span class="rds-brand-name">Registoa<span>DS</span><small>CONTROL DE JORNADA</small></span></a><nav class="rds-nav" aria-label="Navegación principal"><a class="rds-nav-link" href="menu.php">Inicio</a><a class="rds-nav-link" href="registro.php">Mi jornada</a><a class="rds-nav-link" href="historial.php">Historial</a><?php if (isset($_SESSION['puesto']) && $_SESSION['puesto'] === 'RH') : ?><a class="rds-nav-link" href="personal.php" aria-current="page">Personal RH</a><?php endif; ?><a class="rds-nav-logout" href="logout.php">Salir</a></nav></div></header>
             <div class="rounded-3 overflow-hidden border">
                 <h2>Administración de registros del personal.</h2>
                 <p>Usuario: <?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?></p>

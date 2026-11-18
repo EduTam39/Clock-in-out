@@ -10,23 +10,28 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Iniciar sesión</title>
+        <title>Iniciar sesión · RegistoaDS</title>
         <meta charset="utf-8">
         <link rel="icon" type="image/png" href="registoads_logo.png">
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../css/customcito.css">
+        <link rel="stylesheet" href="../css/rds-login.css">
         <script src="../js/bootstrap.bundle.min.js"></script>
     </head>
-    <body>
+    <body class="ui-auth ui-login">
         <main class="main-content">
             <header class="header text-center mb-3 --bs-primary" style="background-color: #135800;">
-                <img src="registoads_logo.png" alt="registoad" width="100" height="93" align="center" background>
+                <div class="ui-auth-brand"><img src="registoads_logo.png" alt="RegistoaDS" width="100" height="93"><span>Registoa<strong>DS</strong></span></div>
+                <div class="ui-auth-message"><span class="ui-eyebrow">TU ESPACIO DE TRABAJO</span><h2>Tu jornada,<br>más sencilla.</h2><p>Un lugar para organizar tus entradas, salidas y consultar tu actividad con claridad.</p></div>
+                <div class="ui-auth-foot"><span class="ui-auth-foot-indicator"></span> Control de jornada · Acceso seguro</div>
             </header>
-            <div class="container align-items-center mb-3 col-lg-4 col-md-6 col-sm-8 col-10">
+            <div class="container align-items-center mb-3 col-lg-4 col-md-6 col-sm-8 col-10 ui-auth-panel">
                 <div class="form-card">
                     <div class="card-header-band">
-                        <h1>Iniciar sesión</h1><br>
+                        <div class="ui-eyebrow ui-green">BIENVENIDO DE NUEVO</div>
+                        <h1>Iniciar sesión</h1>
+                        <p class="ui-form-subtitle">Ingresa tus datos para acceder a tu espacio de trabajo.</p>
                     </div>
                     <div class="card-body">
                         <form action="try_login.php" method="post">
@@ -49,7 +54,7 @@
                                         echo "</div>";
                                     } ?>
                                     <div class="col-md-12 text-center mt-3">
-                                        <input class="btn btn-primary" type="submit" value="Iniciar sesión">
+                                        <input class="btn btn-primary ui-submit" type="submit" value="Iniciar sesión">
                                     </div>
                                 </div>
                             </div>
