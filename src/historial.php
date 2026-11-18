@@ -1,6 +1,5 @@
 <?php
     session_start();
-    // si no jala comentar esto
     if (!isset($_SESSION['valid_user']) || $_SESSION['valid_user'] !== true) {
         echo "<script type='text/javascript'> alert('Acceso denegado, inicie sesión por favor')</script>";
         echo "<script type='text/javascript'>
@@ -68,7 +67,6 @@
                     </thead>
                     <tbody>
                         <?php
-                        // comentado temporalmente para añadir valores de prueba y probar el formato
                             include("conex.php");
                             $query = "{CALL sp_HorarioEmpleado(?)}";
                             $params = array($numEmpleado);
@@ -90,20 +88,7 @@ echo "</td>";
                                 echo "<tr><td colspan='3'>Error al obtener el historial.</td></tr>";
                             }
                         ?>
-                        <!-- Valores de prueba para probar el formato -->
-                        <!-- <tr> -->
-                        <!--    <td class="col-6 fs-6">2026-11-09 00:22:28</td> -->
-                        <!--    <td class="col-6 fs-6">NULL</td> -->
-                        <!-- </tr> -->
-                        <!-- <tr> --->
-                        <!--    <td class="col-6 fs-6">2026-11-08 23:33:10</td> -->
-                        <!--    <td class="col-6 fs-6">2026-11-08 23:38:22</td> -->
-                        <!-- </tr> -->
-                        <!-- <tr> -->
-                        <!--    <td class="col-6 fs-6">2026-11-08 23:32:25</td> -->
-                        <!--    <td class="col-6 fs-6">2026-11-08 23:32:57</td> -->
-                        <!-- </tr> -->
-                    </tbody>
+                        </tbody>
                 </table><br>
                 </div>
                 <div class="text-center">

@@ -1,6 +1,4 @@
 <?php
-// Registro de cuentas nuevas con hash de contraseña y token interno cifrado.
-// Conserva EXACTAMENTE los 9 parámetros del sp_RegistrarUsuario existente.
 require_once __DIR__ . '/seguridad_credenciales.php';
 
 function mensaje(string $texto, bool $error): void
@@ -47,8 +45,7 @@ if ($username === '' || strlen($username) > 255 || !filter_var($correo, FILTER_V
     exit();
 }
 
-// La asignación del puesto RH y la propiedad del número de empleado
-// deben validarse en SQL / con el equipo. No forman parte de este cambio.
+
 require __DIR__ . '/conex.php';
 
 try {
@@ -72,7 +69,6 @@ if (!sqlsrv_begin_transaction($conectar)) {
     exit();
 }
 
-// Conservamos la firma original de sp_RegistrarUsuario, sin tocar otras páginas.
 $params = [
     $numEmpleado, $username, $nombre, $apePaterno, $apeMaterno,
     $fechaNac, $correo, $puesto, $token
@@ -100,7 +96,6 @@ if ($stmt === false) {
 }
 sqlsrv_free_stmt($stmt);
 
-// Hash y token cifrado quedan guardados aparte; jamás guardamos el password original.
 $stmtAuth = sqlsrv_query(
     $conectar,
     'INSERT INTO dbo.AuthCredenciales (usuario, clave_hash, token_cifrado) VALUES (?, ?, ?)',

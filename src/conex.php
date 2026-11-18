@@ -1,5 +1,5 @@
 <?php
-// Conexión central. NO guardar aquí usuarios, contraseñas ni claves de cifrado.
+// Conexión a el motor de base de datos. Solo Dios sabe como funciona.
 $archivoConfig = 'C:/Clock-in-out/config.php';
 if (!is_file($archivoConfig)) {
     error_log('Clock-in-out: falta el archivo privado de configuración.');
@@ -17,8 +17,6 @@ $conectioninfo = [
     'Database' => $config['database'] ?? '',
     'UID' => $config['user'] ?? '',
     'PWD' => $config['password'] ?? '',
-    // Se conserva temporalmente la configuración TLS existente de tu equipo.
-    // Para producción debe instalarse un certificado SQL Server válido y verificable.
     'TrustServerCertificate' => true,
     'Driver' => '{ODBC Driver 18 for SQL Server}'
 ];

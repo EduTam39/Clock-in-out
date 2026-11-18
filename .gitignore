@@ -1,13 +1,8 @@
-# Credenciales y configuración de cada laptop / servidor
 config.php
 src/config.php
 .env
 .env.*
 !.env.example
-
-# Registros y respaldos con datos reales
 respaldo_log.txt
 *.bak
-
-# Archivos temporales
 *.log

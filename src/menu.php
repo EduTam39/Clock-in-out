@@ -1,6 +1,5 @@
 <?php
     session_start();
-    // si no jala comentar esto
     if (!isset($_SESSION['valid_user']) || $_SESSION['valid_user'] !== true) {
         echo "<script type='text/javascript'> alert('Acceso denegado, inicie sesión por favor')</script>";
         echo "<script type='text/javascript'>

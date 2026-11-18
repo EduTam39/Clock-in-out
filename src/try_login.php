@@ -1,5 +1,4 @@
 <?php
-// Inicio de sesión compatible con sp_Login(?,?) y sus columnas anteriores.
 session_start();
 require_once __DIR__ . '/seguridad_credenciales.php';
 
@@ -26,7 +25,6 @@ if ($username === '' || strlen($username) > 255 || $contrasena === '' || strlen(
 
 require __DIR__ . '/conex.php';
 
-// 1) Buscar si este usuario ya usa contraseñas protegidas.
 $consulta = sqlsrv_query(
     $conectar,
     'SELECT usuario, clave_hash, token_cifrado FROM dbo.AuthCredenciales WHERE usuario = ?',
@@ -41,7 +39,6 @@ $credencial = sqlsrv_fetch_array($consulta, SQLSRV_FETCH_ASSOC);
 sqlsrv_free_stmt($consulta);
 
 if ($credencial) {
-    // 2a) Usuarios nuevos: verificar el hash, NO consultar con password en claro.
     if (!password_verify($contrasena, (string) $credencial['clave_hash'])) {
         rechazarLogin();
     }
@@ -60,8 +57,6 @@ if ($credencial) {
     $usuarioParaSP = (string) $credencial['usuario'];
     $claveParaSP = $token;
 } else {
-    // 2b) Usuarios anteriores: compatibilidad TEMPORAL sin cambio en la DB existente.
-    // Esas cuentas NO están migradas; requieren un proceso posterior con el DBA.
     if (($config['permitir_login_heredado'] ?? true) !== true) {
         rechazarLogin();
     }
@@ -69,7 +64,6 @@ if ($credencial) {
     $claveParaSP = $contrasena;
 }
 
-// 3) Mantener el contrato original para todas las páginas restantes.
 $stmt = sqlsrv_query($conectar, '{CALL sp_Login(?,?)}', [$usuarioParaSP, $claveParaSP]);
 if ($stmt === false) {
     error_log('Clock-in-out: sp_Login falló: ' . print_r(sqlsrv_errors(), true));
@@ -90,3 +84,4 @@ $_SESSION['numEmpleado'] = $row['numEmpleado'];
 unset($_SESSION['error']);
 header('Location: menu.php');
 exit();
+

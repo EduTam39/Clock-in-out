@@ -1,10 +1,4 @@
 <?php
-/**
- * Seguridad de credenciales de Clock-in-out.
- * No contiene secretos; la llave vive SOLO en C:/Clock-in-out/config.php.
- * Requiere PHP >= 8.0 y la extensión OpenSSL.
- */
-
 declare(strict_types=1);
 
 function validarContrasenaNueva(string $contrasena): ?string
@@ -16,7 +10,6 @@ function validarContrasenaNueva(string $contrasena): ?string
     if ($cantidad === false || $cantidad < 12) {
         return 'La contraseña debe tener al menos 12 caracteres.';
     }
-    // Protege contra el truncamiento silencioso de bcrypt (si Argon2id no está disponible).
     if (strlen($contrasena) > 72) {
         return 'La contraseña no debe superar 72 bytes (los acentos ocupan más de un byte).';
     }
@@ -31,7 +24,7 @@ function generarHashContrasena(string $contrasena): string
     }
     if (defined('PASSWORD_ARGON2ID')) {
         return password_hash($contrasena, PASSWORD_ARGON2ID, [
-            'memory_cost' => 19456, // 19 MiB
+            'memory_cost' => 19456,
             'time_cost' => 2,
             'threads' => 1,
         ]);
@@ -59,7 +52,6 @@ function cifrarTokenInterno(string $token, string $usuario, string $llave): stri
     }
     $iv = random_bytes(12);
     $etiqueta = '';
-    // Usuario como datos adicionales autenticados: el token no se puede intercambiar entre cuentas.
     $cifrado = openssl_encrypt($token, 'aes-256-gcm', $llave, OPENSSL_RAW_DATA, $iv, $etiqueta, $usuario, 16);
     if ($cifrado === false || strlen($etiqueta) !== 16) {
         throw new RuntimeException('No fue posible proteger el token interno.');
