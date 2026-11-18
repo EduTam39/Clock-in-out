@@ -9,8 +9,8 @@ function mensaje(string $texto, bool $error): void
     }
 
     $destino = $error ? 'registro.html' : 'login.php';
-    echo '<script>alert("' . $texto . '");</script>'
-    echo '<script>setTimeout(function(){ location.href=' . json_encode($destino) . '; },3000);</script>';
+    echo '<script>alert("' . $texto . '");</script>';
+    echo '<script>location.href=' . json_encode($destino) . ';</script>';
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
