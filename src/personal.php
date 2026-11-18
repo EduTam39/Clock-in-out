@@ -26,7 +26,7 @@
         <meta content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="../css/customcito.css">
-        <link rel="stylesheet" href="../css/rds-header.css">
+        <link rel="stylesheet" href="css/rds-header.css">
         <script src="../js/bootstrap.bundle.min.js"></script>
 
         <style>

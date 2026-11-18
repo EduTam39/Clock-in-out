@@ -1,0 +1,21 @@
+/* RegistoaDS | Únicamente barra superior. No estiliza el contenido del sistema. */
+.rds-topbar, .rds-topbar * { box-sizing: border-box; }
+.rds-topbar { position: relative; z-index: 20; width: 100%; margin: 0 0 26px; background: rgba(255,255,255,.985); border-bottom: 1px solid #dfe9df; box-shadow: 0 3px 15px rgba(10,54,14,.05); font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif; line-height: 1.35; color: #193d19; }
+.rds-topbar::before { content: ''; display: block; height: 4px; background: linear-gradient(90deg,#135800,#4A8C2A 58%,#99d77b); }
+.rds-topbar-inner { width: min(100% - 42px,1260px); min-height: 82px; margin-inline: auto; padding: 12px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.rds-topbar a { text-decoration: none !important; }
+.rds-brand { display: inline-flex; align-items: center; gap: 13px; min-width: 0; color: #193d19 !important; }
+.rds-brand:hover { color: #193d19 !important; }
+.rds-brand-mark { display: grid; place-items: center; width: 55px; height: 54px; border: 1px solid #dbe9d6; border-radius: 15px; background: #eff7ec; flex-shrink: 0; }
+.rds-brand-mark img { width: 47px; height: 45px; object-fit: contain; }
+.rds-brand-name { display: inline-block; font-size: 1.4rem; font-weight: 800; letter-spacing: -.055em; line-height: 1.15; color: #193d19; }
+.rds-brand-name > span { color: #4A8C2A; }
+.rds-brand-name small { display: block; margin-top: 4px; font-size: .58rem; letter-spacing: .18em; font-weight: 800; color: #809382; }
+.rds-nav { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.rds-nav-link, .rds-nav-logout { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 9px 14px; border-radius: 10px; font-size: .83rem; font-weight: 700; white-space: nowrap; color: #536854 !important; transition: background .18s,color .18s; }
+.rds-nav-link:hover, .rds-nav-link:focus-visible, .rds-nav-link[aria-current="page"] { background: #edf6e9; color: #1c6010 !important; }
+.rds-nav-logout { margin-left: 9px; background: #135800; color: #fff !important; box-shadow: 0 7px 17px rgba(19,88,0,.13); }
+.rds-nav-logout:hover, .rds-nav-logout:focus-visible { background: #267b19; color: #fff !important; }
+.rds-topbar a:focus-visible { outline: 3px solid #81c85e; outline-offset: 2px; }
+@media(max-width:860px) { .rds-topbar-inner { width: min(100% - 30px, 1260px); gap: 10px; } .rds-nav-link,.rds-nav-logout { padding: 8px 10px; font-size: .78rem; } }
+@media(max-width:640px) { .rds-topbar-inner { align-items: flex-start; flex-direction: column; gap: 12px; } .rds-brand-mark { width: 46px; height: 46px; } .rds-brand-mark img { width: 38px; height: 38px; } .rds-brand-name { font-size: 1.25rem; } .rds-nav { width:100%; gap: 4px; } .rds-nav-link,.rds-nav-logout { min-height: 36px; padding: 8px 9px; font-size: .75rem; } .rds-nav-logout { margin-left: 3px; } }
